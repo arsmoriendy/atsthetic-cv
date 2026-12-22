@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "typst-author": {
+      "commit": "433372acabe4764020632317fe1ca914ce27a945",
+      "computedHash": "1c2033c6db3243bd691f4a36a7dee60d6aebe7f31244739d3c5e627470a3d827",
+      "skillPath": "typst-author/SKILL.md",
+      "source": "apcamargo/typst-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
