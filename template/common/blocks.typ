@@ -3,7 +3,6 @@
 #let (
   init-cv,
   header,
-  profile-block,
   section,
   activity,
   skills,

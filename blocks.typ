@@ -214,6 +214,10 @@
 
   let header(profile-image: none, radius: 3pt) = {
     let with-image = profile-image != none
+    assert(
+      not with-image or type(profile-image) == path,
+      message: "profile-image must be a path, e.g. path(\"profile.webp\")",
+    )
 
     let content = [
       // name
@@ -235,20 +239,67 @@
       inset: (y: 1.3em),
       width: 100%,
       radius: radius,
-      grid(
-        columns: (auto, 1fr),
-        gutter: 1em,
-        ..if with-image {
-          (
-            profile-image,
-            content,
-          )
-        } else { (content,) },
-      ),
+      if with-image {
+        layout(size => {
+          context {
+            let gutter = 1em
+            let natural = measure(image(profile-image))
+            let aspect = natural.width / natural.height
+            let available-width = size.width - font-size
+            // Avoid runaway layouts for very wide images by capping the
+            // image at 40% of the available width.
+            let max-image-width = available-width * 0.4
+            let max-image-height = max-image-width / aspect
+
+            let height = 0pt
+            for _ in range(20) {
+              let width = available-width - aspect * height
+              if width <= 0pt { break }
+              let content-block = block(width: width, content)
+              let next-height = measure(
+                content-block,
+                width: width,
+              ).height
+              next-height = calc.min(next-height, max-image-height)
+              if calc.abs(next-height - height) <= 0.01pt {
+                height = next-height
+                break
+              }
+              height = next-height
+            }
+
+            let image-width = aspect * height
+            let content-width = available-width - image-width
+            let content-block = block(width: content-width, content)
+
+            grid(
+              columns: (image-width, 1fr),
+              gutter: gutter,
+              align: top,
+              block(
+                radius: 3pt,
+                clip: true,
+                width: image-width,
+                height: height,
+                image(
+                  profile-image,
+                  width: 100%,
+                  height: 100%,
+                  fit: "contain",
+                ),
+              ),
+              content-block,
+            )
+          }
+        })
+      } else {
+        grid(
+          columns: (auto, 1fr),
+          content,
+        )
+      },
     )
   }
-
-  let profile-block = block.with(radius: 3pt, clip: true)
 
   (
     header: header,
@@ -256,7 +307,6 @@
     activity: activity,
     skill: skill,
     skills: skills,
-    profile-block: profile-block,
     init-cv: init-cv,
   )
 }
