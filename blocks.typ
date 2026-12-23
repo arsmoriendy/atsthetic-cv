@@ -255,10 +255,7 @@
               let width = available-width - aspect * height
               if width <= 0pt { break }
               let content-block = block(width: width, content)
-              let next-height = measure(
-                content-block,
-                width: width,
-              ).height
+              let next-height = measure(content-block, width: width).height
               next-height = calc.min(next-height, max-image-height)
               if calc.abs(next-height - height) <= 0.01pt {
                 height = next-height
@@ -280,12 +277,7 @@
                 clip: true,
                 width: image-width,
                 height: height,
-                image(
-                  profile-image,
-                  width: 100%,
-                  height: 100%,
-                  fit: "contain",
-                ),
+                image(profile-image, width: 100%, height: 100%, fit: "contain"),
               ),
               content-block,
             )
