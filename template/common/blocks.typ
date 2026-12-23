@@ -18,9 +18,9 @@
     tooling.],
   email: "jane.doe@example.com",
   socials: (
-    Website: ("https://example.com", [example.com]),
-    Tel: ("tel:+15551234567", [+1 (555) 123-4567]),
-    Github: ("https://github.com/janedoe", [\@janedoe]),
+    (type: [Website], display: [example.com], url: "https://example.com"),
+    (type: [Tel], display: [+1 (555) 123-4567], url: "tel:+15551234567"),
+    (type: [Github], display: [\@janedoe], url: "https://github.com/janedoe"),
   ),
   colors: (
     foreground: rgb("#504945"),

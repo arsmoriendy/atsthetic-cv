@@ -1,4 +1,25 @@
 #import "utils.typ": *
+#import "@preview/valkyrie:0.2.2" as z
+
+#let args-schema = z.dictionary((
+  name: z.string(),
+  title: z.content(),
+  additional-info: z.content(optional: true),
+  summary: z.content(),
+  email: z.email(),
+  socials: z.array(z.dictionary((
+    type: z.content(),
+    display: z.content(),
+    url: z.string(),
+  ))),
+  colors: z.dictionary((
+    foreground: z.color(),
+    muted: z.color(),
+    accent: z.color(),
+  )),
+  font-size: z.length(),
+  font-family: z.string(),
+))
 
 /// Generate the building blocks of your cv
 /// - name (str):
@@ -7,35 +28,26 @@
 ///   title
 /// - summary (content): A summary to show under your socials
 /// - email (str): Your email address, this is added to the document metadata
-/// - socials (dictionary): Maps a social platform label (e.g. `Website`, `Github`)
-///   to a tuple of `(url, display-content)`, where `url` is the link target
-///   (e.g. `mailto:`, `tel:`, or `https://`) and `display-content` is the
-///   rendered label
+/// - socials (array): An array of dictionaries of socials
 /// - colors (dictionary):Theme colors, with keys `foreground`, `muted`, and
 ///   `accent`, each a `color`
 /// - font-size (length):
 /// - font-family (str):
 #let generate-blocks(
-  name: "Jane Doe",
-  title: [Full-stack Developer],
-  additional-info: [Based in Madrid, Spain (UTC+1)],
-  summary: [Full-stack developer with 3+ years of experience building production
-    systems end to end, from frontend interfaces to backend infrastructure and
-    DevOps tooling.],
-  email: "jane.doe@example.com",
-  socials: (
-    Website: ("https://example.com", [example.com]),
-    Tel: ("tel:+15551234567", [+1 (555) 123-4567]),
-    Github: ("https://github.com/janedoe", [\@janedoe]),
-  ),
-  colors: (
-    foreground: rgb("#504945"),
-    muted: rgb("#504945").transparentize(85%),
-    accent: rgb("#B57614"),
-  ),
-  font-size: 8pt,
-  font-family: "Space Grotesk",
+  ..args,
 ) = {
+  let (
+    name,
+    title,
+    additional-info,
+    summary,
+    email,
+    socials,
+    colors,
+    font-size,
+    font-family,
+  ) = z.parse(args.named(), args-schema)
+
   let init-cv(body) = {
     /**
      * Set rules
@@ -122,7 +134,7 @@
 
   let socials-block(separator: h(1em)) = (
     [Email: #link("mailto:" + email, email)],
-    ..socials.pairs().map(((k, (l, v))) => [#k: #link(l, v)]),
+    ..socials.map(((type, display, url)) => [#type: #link(url, display)]),
   ).join(separator)
 
   /// Register one or more skill(s)
