@@ -11,9 +11,11 @@
   name: "Jane Doe",
   title: [Full-stack Developer],
   additional-info: [Based in Madrid, Spain (UTC+1)],
-  summary: [Full-stack developer with 3+ years of experience building production
-    systems end to end, from frontend interfaces to backend infrastructure and
-    DevOps tooling.],
+  summary: context [
+    #box(heading(level: 2, text(size: text.size)[Summary])) --- Full-stack
+    developer with 3+ years of experience building production systems end to
+    end, from frontend interfaces to backend infrastructure and DevOps
+    tooling.],
   email: "jane.doe@example.com",
   socials: (
     Website: ("https://example.com", [example.com]),

@@ -229,7 +229,6 @@
       #line(length: 100%, stroke: colors.muted)
       #socials-block()
 
-      #box(heading(level: 2, text(size: font-size)[Summary])) ---
       #summary
     ]
 
