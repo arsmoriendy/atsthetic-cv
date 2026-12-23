@@ -46,7 +46,10 @@
     colors,
     font-size,
     font-family,
-  ) = z.parse(args.named(), args-schema)
+  ) = z.parse(args.named(), args-schema, scope: (
+    "generate-blocks",
+    "arguments",
+  ))
 
   let init-cv(body) = {
     /**
