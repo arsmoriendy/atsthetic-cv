@@ -1,4 +1,4 @@
-#import "@preview/atsthetic-cv:0.1.0": generate-blocks
+#import "@preview/atsthetic-cv:1.0.0": generate-blocks
 
 #let (
   init-cv,

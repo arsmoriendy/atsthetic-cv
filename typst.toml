@@ -1,7 +1,7 @@
 [package]
 name = "atsthetic-cv"
 entrypoint = "lib.typ"
-version = "0.1.0"
+version = "1.0.0"
 authors = ["arsmoriendy <@arsmoriendy>"]
 license = "MIT"
 description = "ATS-friendly aesthetic cv"
