@@ -18,8 +18,8 @@ and this project adheres to
   [valkyrie](https://typst.app/universe/package/valkyrie), with parsing scoped
   to `generate-blocks` arguments. Built-in defaults were removed, so callers
   must pass configuration values explicitly.
-- `header` now accepts `profile-image` as a `path` and validates the provided
-  type.
+- `header` now accepts `profile-image` as a `path` instead of a rendered content
+  block and validates the provided type.
 
 #### Refactors
 
@@ -28,6 +28,14 @@ and this project adheres to
 - `summary` is rendered as provided content; the summary heading and separator
   are now supplied by the template rather than the library.
 - `profile-block` has been removed.
+
+### Non-Breaking Changes
+
+#### Features
+
+- Profile image height is now computed dynamically to match the header content.
+  Image width is capped at 40% of the available width, and the image is rendered
+  with `fit: "contain"` to preserve its aspect ratio and avoid runaway layouts.
 
 ## [0.1.0] - 2026-09-18
 
